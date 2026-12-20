@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Griya Sehat Al Mubarok{% endblock %}</title>
+  <meta name="description" content="{% block description %}Griya Sehat Al Mubarok - Terapi Holistik untuk Pria & Wanita, Jamu Kekinian, dan Cafe Rempah.{% endblock %}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Griya Sehat Al Mubarok">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ self.description() }}{% endblock %}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ site_url }}/static/img/foto-totok-punggung-2.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ self.title() }}">
+  <meta name="twitter:description" content="{{ self.description() }}">
+  <meta name="twitter:image" content="{{ site_url }}/static/img/foto-totok-punggung-2.jpeg">
+  <meta name="geo.region" content="ID-BT">
+  <meta name="geo.placename" content="Kelapa Dua, Kabupaten Tangerang">
+  <meta name="theme-color" content="#2e7d3a">
+  <link rel="icon" href="{{ url_for('/static/img/logo.jpg') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('/static/img/logo.jpg') }}">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url_for('/sitemap.xml') }}">
+  <link rel="alternate" hreflang="id-ID" href="{{ canonical }}">
+  <link rel="alternate" hreflang="id" href="{{ canonical }}">
+  <link rel="alternate" hreflang="x-default" href="{{ canonical }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "HealthAndBeautyBusiness"],
+        "@id": "{{ site_url }}#business",
+        "name": "Griya Sehat Al Mubarok",
+        "alternateName": ["Griya Totok Punggung Al Mubarok", "Griya Sehat Al-Mubarok"],
+        "description": "Rumah terapi holistik untuk pria & wanita: totok punggung, totok perut, bekam, fasdhu, akupunktur, dan petebe, tersedia home care, dilengkapi jamu kekinian dan Landong Sae Cafe Rempah.",
+        "url": "{{ site_url }}/",
+        "logo": "{{ site_url }}/static/img/logo.jpg",
+        "image": ["{{ site_url }}/static/img/foto-totok-punggung-1.jpeg", "{{ site_url }}/static/img/foto-totok-punggung-2.jpeg", "{{ site_url }}/static/img/foto-totok-punggung-3.jpeg"],
+        "telephone": "+6285717615211",
+        "email": "griyasehatalmubarok1@gmail.com",
+        "priceRange": "Rp 15.000 - Rp 200.000",
+        "currenciesAccepted": "IDR",
+        "paymentAccepted": "Cash, QRIS, Transfer Bank",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Blok ED No. 03, Jl. Dasana Indah, Bojong Nangka",
+          "addressLocality": "Kelapa Dua",
+          "addressRegion": "Kabupaten Tangerang, Banten",
+          "postalCode": "15810",
+          "addressCountry": "ID"
+        },
+        "geo": {"@type": "GeoCoordinates", "latitude": -6.2546131, "longitude": 106.5960638},
+        "hasMap": "https://www.google.com/maps?q=-6.2546131,106.5960638",
+        "areaServed": [{"@type": "City", "name": "Tangerang"}, {"@type": "City", "name": "Jakarta"}],
+        "openingHoursSpecification": [
+          {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "17:00"}
+        ],
+        "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "5", "bestRating": "5", "worstRating": "1"},
+        "amenityFeature": [
+          {"@type": "LocationFeatureSpecification", "name": "Toilet", "value": true},
+          {"@type": "LocationFeatureSpecification", "name": "Akses kursi roda", "value": true},
+          {"@type": "LocationFeatureSpecification", "name": "Parkir", "value": true}
+        ],
+        "contactPoint": [
+          {"@type": "ContactPoint", "telephone": "+6285717615211", "contactType": "reservations", "availableLanguage": "Indonesian", "areaServed": "ID"},
+          {"@type": "ContactPoint", "telephone": "+6281299954173", "contactType": "customer service", "availableLanguage": "Indonesian", "areaServed": "ID"},
+          {"@type": "ContactPoint", "telephone": "+6282125873056", "contactType": "customer service", "availableLanguage": "Indonesian", "areaServed": "ID"},
+          {"@type": "ContactPoint", "telephone": "+6281998046593", "contactType": "customer service", "availableLanguage": "Indonesian", "areaServed": "ID"},
+          {"@type": "ContactPoint", "telephone": "+6289652277197", "contactType": "customer service", "availableLanguage": "Indonesian", "areaServed": "ID"}
+        ],
+        "knowsAbout": ["Terapi Totok", "Bekam", "Akupunktur", "Jamu Kekinian", "Cafe Rempah", "Home Care"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Layanan Griya Sehat Al Mubarok",
+          "itemListElement": [
+            {% for item in offers %}
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "{{ item.name }}", "provider": {"@id": "{{ site_url }}#business"}}, "price": "{{ item.price_value }}", "priceCurrency": "IDR", "availability": "https://schema.org/InStock"}{{ ',' if not loop.last else '' }}
+            {% endfor %}
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ site_url }}#website",
+        "url": "{{ site_url }}/",
+        "name": "Griya Sehat Al Mubarok",
+        "inLanguage": "id-ID",
+        "publisher": {"@id": "{{ site_url }}#business"}
+      },
+      {
+        "@type": "WebPage",
+        "@id": "{{ canonical }}#webpage",
+        "url": "{{ canonical }}",
+        "name": "{{ self.title() | replace('&amp;','&') | replace('&middot;','·') }}",
+        "description": "{{ self.description() | replace('&amp;','&') }}",
+        "isPartOf": {"@id": "{{ site_url }}#website"},
+        "about": {"@id": "{{ site_url }}#business"},
+        "inLanguage": "id-ID",
+        "datePublished": "2026-01-01",
+        "dateModified": "{{ lastmod }}"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "{{ canonical }}#breadcrumb",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Beranda", "item": "{{ site_url }}/"},
+          {% if breadcrumb %}
+          {"@type": "ListItem", "position": 2, "name": "{{ breadcrumb.name }}", "item": "{{ canonical }}"}
+          {% else %}
+          {"@type": "ListItem", "position": 2, "name": "Beranda", "item": "{{ canonical }}"}
+          {% endif %}
+        ]
+      }
+      {% if page_schema %}
+      {% if page_schema is mapping %}, {{ page_schema | tojson }}
+      {% else %}{% for sch in page_schema %}, {{ sch | tojson }}{% endfor %}
+      {% endif %}{% endif %}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('/static/css/style.css') }}">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="{{ url_for('/') }}">
+        <img src="{{ url_for('/static/img/logo.jpg') }}" alt="Logo Griya Sehat Al Mubarok" class="brand-logo">
+        <span class="brand-text">
+          <strong>Griya Sehat</strong>
+          <em>Al Mubarok</em>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <button class="nav-close" id="navClose" type="button" aria-label="Tutup menu">&times;</button>
+        <a href="{{ url_for('/') }}" class="{{ 'active' if active == 'home' else '' }}">Beranda</a>
+        <a href="{{ url_for('tentang') }}" class="{{ 'active' if active == 'tentang' else '' }}">Tentang</a>
+        <a href="{{ url_for('layanan') }}" class="{{ 'active' if active == 'layanan' else '' }}">Layanan</a>
+        <a href="{{ url_for('galeri') }}" class="{{ 'active' if active == 'galeri' else '' }}">Galeri</a>
+        <a href="{{ url_for('kontak') }}" class="{{ 'active' if active == 'kontak' else '' }}">Kontak</a>
+        <a href="{{ url_for('kontak') }}#reservasi" class="btn btn-primary nav-cta">Reservasi</a>
+      </nav>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="{{ url_for('/static/img/logo-footer.jpg') }}" alt="Logo Griya Sehat" class="footer-logo">
+        <p>Terapi holistik untuk pria &amp; wanita — totok, bekam, akupunktur, hingga jamu &amp; cafe rempah.</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Navigasi</h2>
+        <a href="{{ url_for('/') }}">Beranda</a>
+        <a href="{{ url_for('tentang') }}">Tentang Kami</a>
+        <a href="{{ url_for('layanan') }}">Layanan</a>
+        <a href="{{ url_for('galeri') }}">Galeri</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Layanan</h2>
+        <a href="{{ url_for('layanan') }}#harga">Kalender Harga</a>
+        <a href="{{ url_for('layanan') }}#cafe">Menu Jamu</a>
+        <a href="{{ url_for('layanan') }}#harga">Totok Punggung</a>
+        <a href="{{ url_for('layanan') }}#harga">Totok Perut</a>
+        <a href="{{ url_for('kontak') }}#reservasi">Reservasi</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Kontak</h2>
+        <p>Griya Sehat Al Mubarok</p>
+        <p>WhatsApp:</p>
+        <ul class="footer-wa-list">
+          <li><a href="https://wa.me/6285717615211" target="_blank" rel="noopener">0857-1761-5211</a></li>
+          <li><a href="https://wa.me/6281299954173" target="_blank" rel="noopener">0812-9995-4173</a></li>
+          <li><a href="https://wa.me/6282125873056" target="_blank" rel="noopener">0821-2587-3056</a></li>
+          <li><a href="https://wa.me/6281998046593" target="_blank" rel="noopener">0819-9804-6593</a></li>
+          <li><a href="https://wa.me/6289652277197" target="_blank" rel="noopener">0896-5227-7197</a></li>
+        </ul>
+        <p>Email: <a href="mailto:griyasehatalmubarok1@gmail.com">griyasehatalmubarok1@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; {{ year }} Griya Sehat Al Mubarok &middot; Landong Sae Cafe Rempah</span>
+        <span>Dibangun dengan Fenrir Framework</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('/static/js/main.js') }}"></script>
+</body>
+</html>

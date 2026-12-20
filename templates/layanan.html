@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Layanan &amp; Harga Terapi Holistik &middot; Griya Sehat Al Mubarok{% endblock %}
+{% block description %}Lihat daftar harga terapi totok, bekam, akupunktur, fasdhu &amp; petebe, plus 12 menu jamu kekinian Rp 15.000. Harga transparan. Reservasi via WhatsApp sekarang!{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="kicker">Layanan Kami</span>
+    <h1>Layanan Terapi Holistik: Kalender Harga &amp; Menu Jamu</h1>
+    <p>Daftar harga terapi holistik dan menu jamu kekinian Griya Sehat Al Mubarok.</p>
+    <div class="breadcrumb"><a href="{{ url_for('/') }}">Beranda</a> &rsaquo; Layanan</div>
+  </div>
+</section>
+
+<section class="section" id="harga">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Kalender Harga</span>
+      <h2>Daftar Layanan Griya Sehat Al-Mubarok</h2>
+      <p>Harga transparan untuk seluruh perawatan terapi. Semua layanan tersedia sebagai <strong>home care</strong> (terapi ke rumah).</p>
+    </div>
+    <div class="price-grid">
+      {% for item in prices %}
+      <div class="price-card reveal">
+        <div class="price-info">
+          <span class="price-name">{{ item.name }}</span>
+          <span class="price-code">{{ item.code }}</span>
+        </div>
+        <span class="price-amount">{{ item.price }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="price-cta reveal">
+      <a href="{{ url_for('kontak') }}#reservasi" class="btn btn-primary">Reservasi Terapi</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand" id="cafe">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Landong Sae</span>
+      <h2>Menu Jamu Kekinian</h2>
+      <p>Nikmati racikan jamu kekinian dan rempah pilihan di suasana yang hangat dan nyaman.</p>
+    </div>
+    <div class="jamu-panel reveal">
+      <div class="jamu-panel-head">
+        <span class="jamu-panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11l-1 6.2A4 4 0 0 1 11 17.5h-1A4 4 0 0 1 6 14.2z"/><path d="M16 9h1.8a2.5 2.5 0 0 1 0 5H16"/><path d="M7 3.2c0 1 .8 1.3.8 2.3M10.5 3.2c0 1 .8 1.3.8 2.3M14 3.2c0 1 .8 1.3.8 2.3"/></svg></span>
+        <div>
+          <h3>Daftar Jamu</h3>
+          <span class="jamu-panel-sub">Semua item <strong>Rp 15.000</strong></span>
+        </div>
+      </div>
+      <div class="jamu-grid">
+        {% for item_name in jamu_menu %}
+        <div class="jamu-item">
+          <span class="jamu-num">{{ '%02d' % loop.index }}</span>
+          <span class="jamu-name">{{ item_name }}</span>
+          <span class="jamu-price">15k</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Manfaat</span>
+      <h2>Manfaat Terapi Totok Punggung untuk Kesehatan</h2>
+      <p>Setiap layanan terapi di Griya Sehat Al Mubarok dirancang untuk membantu tubuh kembali seimbang secara alami &mdash; tersedia di tempat maupun home care ke rumah Anda.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <h3>Meredakan Pegal &amp; Kaku</h3>
+        <p>Totok punggung dan totok perut membantu meredakan pegal, kaku otot, serta ketegangan setelah aktivitas harian.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Melancarkan Peredaran Darah</h3>
+        <p>Bekam, fasdhu, dan bekam api membantu melancarkan peredaran darah dan meningkatkan kebugaran tubuh.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Kebugaran Menyeluruh</h3>
+        <p>Akupunktur dan Petebe Sakuro Harmoni mendukung kebugaran menyeluruh untuk pria dan wanita.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2>Datang &amp; Rasakan Sendiri</h2>
+      <p>Reservasi terapi holistik Anda di Griya Sehat Al Mubarok.</p>
+      <a href="{{ url_for('kontak') }}#reservasi" class="btn btn-gold">Hubungi Kami</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

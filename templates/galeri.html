@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Galeri Terapi Totok Punggung &middot; Griya Sehat Al Mubarok{% endblock %}
+{% block description %}Lihat momen terapi totok punggung dan totok perut di Griya Sehat Al Mubarok. Terapis berpengalaman untuk pria &amp; wanita. Cek lokasi &amp; reservasi via WhatsApp!{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="kicker">Galeri</span>
+    <h1>Terapi Totok Punggung</h1>
+    <p>Sekilas momen terapi totok punggung &amp; totok perut di Griya Sehat Al Mubarok.</p>
+    <div class="breadcrumb"><a href="{{ url_for('/') }}">Beranda</a> &rsaquo; Galeri</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery">
+      {% for item in items %}
+      <figure class="gallery-item reveal {{ 'tall' if item.tall else '' }}">
+        <img src="{{ url_for('/static/img/' + item.image) }}" alt="{{ item.caption }}">
+        <figcaption class="cap">{{ item.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Momen Terapi</span>
+      <h2>Suasana Terapi Totok di Griya Sehat Al Mubarok</h2>
+      <p>Dokumentasi kegiatan terapi totok punggung, totok perut, dan suasana hangat Landong Sae Cafe Rempah. Setiap sesi ditangani terapis berpengalaman untuk pria dan wanita.</p>
+    </div>
+    <div class="cta-band reveal">
+      <h2>Ingin Berkunjung?</h2>
+      <p>Kami tunggu kedatangan Anda di Griya Sehat Al Mubarok.</p>
+      <a href="{{ url_for('kontak') }}#lokasi" class="btn btn-gold">Lihat Lokasi</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
